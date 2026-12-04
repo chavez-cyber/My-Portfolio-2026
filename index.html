@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My portfolio 2026</title>
+
+<style>
+
+:root {
+    --indigo: #343866;
+    --indigo-soft: #626aa3;
+    --lavender: #a99bcf;
+    --lavender-light: #eee9fa;
+    --cloud: #fbf9ff;
+    --peach: #f2c8bd;
+    --peach-soft: #fbe9e4;
+    --rose-dust: #e8b8c0;
+    --yellow: #ffe6a6;
+    --yellow-soft: #fff4d8;
+    --dark: #292b4b;
+    --surface: rgba(250,248,255,.96);
+    --card-bg: #fffefe;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: var(--dark);
+    background-color: #25294f;
+    overflow-x: hidden;
+}
+
+.bg-fixed {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 12% 15%, rgba(193,180,231,.30), transparent 28%),
+        radial-gradient(ellipse at 88% 38%, rgba(248,205,195,.28), transparent 28%),
+        linear-gradient(160deg, #25294f 0%, #444778 42%, #9a86b3 78%, #e6c6cc 100%);
+    transform: translateZ(0);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    opacity: .045;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        #fff 4px
+    );
+    transform: translateZ(0);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .32;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.85) 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(255,230,166,.75) 1px, transparent 1.8px);
+    background-size: 74px 74px, 113px 113px;
+    background-position: 8px 12px, 35px 52px;
+    transform: translateZ(0);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    filter: contrast(.98) saturate(.96);
+}
+
+.page {
+    width: min(1060px, 93%);
+    margin: 48px auto 72px;
+}
+
+
+.site-heading {
+    text-align: center;
+    color: var(--cloud);
+    margin-bottom: 28px;
+}
+
+.site-heading h1 {
+    margin: 0;
+    font-family: "Courier New", monospace;
+    font-size: clamp(30px, 5.5vw, 48px);
+    letter-spacing: 5px;
+    text-shadow:
+        0 4px 0 rgba(30,32,69,.35),
+        0 0 24px rgba(230,222,255,.35);
+}
+
+.site-heading p {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 16px;
+    border: 1px solid rgba(255,230,166,.48);
+    border-radius: 30px;
+    background: rgba(37, 41, 79, .55);
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--yellow);
+}
+
+
+.window {
+    margin-bottom: 38px;
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow:
+        0 18px 42px rgba(22,24,55,.27),
+        0 2px 8px rgba(255,255,255,.18) inset;
+}
+
+.titlebar {
+    min-height: 42px;
+    padding: 7px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(100deg, #dcd5f1, #f3e2ec 68%, #f8e4de);
+    border-bottom: 1px solid #fff;
+    color: var(--indigo);
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.window-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.control {
+    width: 22px;
+    height: 21px;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    border: 1px solid #c3bce0;
+    border-radius: 5px;
+    color: var(--indigo-soft);
+    font-size: 11px;
+    box-shadow: 0 1px 2px rgba(50,48,91,.12);
+}
+
+.control:last-child {
+    background: #f4d6d7;
+    border-color: #e9b9c0;
+    color: #8d4e65;
+}
+
+.window-content {
+    padding: 32px;
+}
+
+.section-title {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    font-family: "Comic Sans", monospace;
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: var(--indigo);
+    border-bottom: 2px dashed rgba(154,143,194,.55);
+}
+
+
+.cover {
+    min-height: 450px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: clamp(28px,5vw,54px);
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--cloud);
+
+    background-image:
+        linear-gradient(
+            95deg,
+            rgba(29,32,69,.92) 0%,
+            rgba(54,53,98,.78) 50%,
+            rgba(164,126,149,.35) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(30,31,65,.25),
+            transparent 55%
+        ),
+        url("cover-dreamscape.png");
+
+    background-position: center;
+    background-size: cover;
+}
+
+.cover-visual {
+    position: relative;
+    z-index: 1;
+    width: min(295px, 34vw);
+    aspect-ratio: 1;
+    margin-right: clamp(10px, 3vw, 38px);
+    flex-shrink: 0;
+    border-radius: 50%;
+    padding: 9px;
+    background: linear-gradient(135deg, rgba(255,255,255,.45), rgba(248,205,195,.35));
+    border: 1px solid rgba(255,255,255,.75);
+    box-shadow:
+        0 0 0 18px rgba(255,255,255,.06),
+        0 0 0 42px rgba(248,205,195,.05),
+        0 0 0 68px rgba(255,255,255,.035),
+        0 16px 36px rgba(18,20,49,.38);
+}
+
+.cover-visual::before {
+    content: "";
+    position: absolute;
+    inset: -26px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.42);
+    pointer-events: none;
+}
+
+.cover-visual::after {
+    content: "";
+    position: absolute;
+    inset: -52px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,230,166,.24);
+    pointer-events: none;
+}
+
+.cover-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+
+.cover-text {
+    position: relative;
+    z-index: 1;
+    max-width: 530px;
+    padding: 28px 30px;
+    border: 1px solid rgba(255,255,255,.30);
+    border-radius: 13px;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.17),
+        rgba(248,205,195,.07)
+    );
+    box-shadow:
+        0 14px 35px rgba(18,20,49,.20),
+        inset 0 1px rgba(255,255,255,.22);
+    backdrop-filter: blur(8px);
+}
+
+.cover-text::before {
+    content: "✦";
+    display: inline-grid;
+    place-items: center;
+    margin-bottom: 12px;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(255,230,166,.65);
+    border-radius: 50%;
+    background: rgba(255,230,166,.13);
+    color: var(--yellow);
+    font: bold 14px "Courier New", monospace;
+}
+
+.cover h2 {
+    margin: 6px 0 14px;
+    font-family: "Courier New", monospace;
+    font-size: clamp(32px,4.8vw,52px);
+    letter-spacing: -1px;
+    line-height: 1.15;
+    text-shadow: 0 4px 18px rgba(16,18,46,.55);
+}
+
+.cover p {
+    margin: 0 0 22px;
+    max-width: 480px;
+    color: #fbf8ff;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.cover-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cover-btn {
+    display: inline-block;
+    padding: 11px 20px;
+    text-decoration: none;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 9px;
+    transition: transform .2s ease, background-color .2s ease, color .2s ease;
+}
+
+.cover-btn.primary {
+    background: linear-gradient(180deg, var(--yellow-soft), var(--yellow));
+    color: var(--indigo);
+    border: 1px solid #fff;
+    box-shadow: 0 5px 15px rgba(255,230,166,.28);
+}
+
+.cover-btn.primary:hover {
+    background: linear-gradient(180deg, #fff, var(--peach-soft));
+    transform: translateY(-2px);
+}
+
+.cover-btn.secondary {
+    background: rgba(255,255,255,.18);
+    color: var(--cloud);
+    border: 1px solid rgba(255,255,255,.55);
+}
+
+.cover-btn.secondary:hover {
+    background: rgba(248,205,195,.32);
+    color: var(--yellow);
+    transform: translateY(-2px);
+}
+
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 26px;
+    align-items: start;
+}
+
+.profile-image {
+    height: 260px;
+    overflow: hidden;
+    background: linear-gradient(135deg,var(--lavender-light),var(--peach-soft));
+    border: 2px solid #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(59,66,122,.16);
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-info {
+    padding: 22px;
+    background: var(--card-bg);
+    border: 1px solid #e6e1f5;
+    border-top: 3px solid #c6add4;
+    border-radius: 12px;
+    box-shadow: 0 7px 20px rgba(59,66,122,.09);
+}
+
+.about-info h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-family: "Courier New", monospace;
+    color: var(--indigo);
+}
+
+.about-info p {
+    line-height: 1.7;
+    margin-top: 0;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.skill-tag {
+    padding: 6px 12px;
+    background: linear-gradient(145deg,#f5f1ff,#fceeea);
+    border: 1px solid #ded5f0;
+    border-radius: 20px;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--indigo);
+}
+
+
+.portfolio-intro {
+    margin-top: 0;
+    margin-bottom: 22px;
+    line-height: 1.6;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 24px;
+}
+
+.project {
+    background: var(--card-bg);
+    border: 1px solid #e6e1f5;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 7px 20px rgba(59,66,122,.09);
+    transition: transform .25s ease;
+}
+
+.project:hover {
+    transform: translateY(-5px);
+}
+
+.project .titlebar {
+    min-height: 38px;
+    font-size: 12px;
+}
+
+.project-badge {
+    font-size: 10px;
+    padding: 5px 10px;
+    background: linear-gradient(135deg,#565f9b,#9c7ea8);
+    color: var(--cloud);
+    border-radius: 12px;
+    letter-spacing: .5px;
+}
+
+.project-image {
+    height: 245px;
+    min-height: 245px;
+    margin: 12px 12px 0;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 20% 20%,#fff,transparent 48%),
+        linear-gradient(135deg,#f0ebfa,#fbeee9);
+    border: 1px solid #e6e1f5;
+    border-radius: 9px;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 4px;
+    transition: transform .3s ease;
+}
+
+.project:hover .project-image img {
+    transform: scale(1.025);
+}
+
+.project.wide {
+    grid-column: span 2;
+}
+
+.project.wide .project-image {
+    height: 290px;
+}
+
+.project-info {
+    padding: 16px 18px 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-info h3 {
+    margin: 0 0 8px;
+    font-family: "Comic Sans", monospace;
+    color: var(--indigo);
+}
+
+.project-context {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    color: #3d4166;
+}
+
+.project-tools {
+    font-size: 12px;
+    margin: auto 0 0;
+    color: var(--indigo);
+}
+
+
+.closing-note {
+    padding: 26px;
+    margin-bottom: 22px;
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(244,241,250,.94),
+            rgba(246,203,184,.88)
+        ),
+        url("closing-crt-room.png");
+    background-size: cover;
+    background-position: center;
+    border: 1px solid #e6e1f5;
+    border-radius: 12px;
+    color: var(--indigo);
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.65),
+        0 8px 20px rgba(59,66,122,.08);
+}
+
+.closing-note h3 {
+    margin: 0 0 8px;
+    font-family: "", monospace;
+}
+
+.closing-note p {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+}
+
+.contact-card {
+    padding: 20px;
+    background: var(--card-bg);
+    border: 1px solid #e6e1f5;
+    border-top: 3px solid #cbb6d8;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 7px 20px rgba(59,66,122,.09);
+}
+
+.contact-card h3 {
+    margin: 0;
+    font-family: "", monospace;
+    font-size: 16px;
+    color: var(--indigo);
+}
+
+.contact-card p {
+    margin: 0;
+    font-size: 13px;
+    color: #555a82;
+}
+
+.contact-button {
+    display: inline-block;
+    text-align: center;
+    padding: 10px 16px;
+    background: linear-gradient(180deg,var(--lavender-light),#dcd5f2);
+    color: var(--indigo);
+    text-decoration: none;
+    border: 1px solid #c5bce6;
+    border-radius: 8px;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    box-shadow: 0 3px 0 rgba(69,65,112,.12);
+    transition: transform .2s ease, background-color .2s ease, color .2s ease;
+}
+
+.contact-button:hover {
+    background: linear-gradient(180deg,var(--yellow-soft),var(--peach));
+    border-color: #eab8a4;
+    color: var(--dark);
+    transform: translateY(-2px);
+}
+
+
+.statusbar {
+    min-height: 34px;
+    padding: 9px 16px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: linear-gradient(90deg,#e8e2f7,#f7e7eb);
+    border-top: 1px solid #fff;
+    color: var(--indigo);
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+}
+
+
+@media (max-width: 780px) {
+    .cover {
+        flex-direction: column;
+        text-align: left;
+        align-items: flex-start;
+    }
+
+    .cover-visual {
+        width: 220px;
+        margin: 24px auto 18px;
+    }
+}
+
+@media (max-width: 680px) {
+
+    .page {
+        width: 95%;
+        margin-top: 22px;
+    }
+
+    .window-content {
+        padding: 20px;
+    }
+
+    .cover {
+        min-height: 370px;
+        padding: 20px;
+        background-position: 58% center;
+    }
+
+    .cover-text {
+        padding: 22px 20px;
+    }
+
+    .about-grid,
+    .project-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project.wide {
+        grid-column: span 1;
+    }
+
+    .project-image,
+    .project.wide .project-image {
+        height: 210px;
+        min-height: 210px;
+    }
+
+    .profile-image {
+        height: 220px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg-fixed"></div>
+
+<div class="page">
+
+    <header class="site-heading">
+        <h1>My Portfolio</h1>
+        <p>PORTFOLIO - 2026</p>
+    </header>
+
+    <section class="window" id="cover">
+
+        <div class="titlebar">
+            <span>mjci.com</span>
+            <div class="window-controls">
+                <span class="control">-</span>
+                <span class="control">□</span>
+                <span class="control">x</span>
+            </div>
+        </div>
+
+        <div class="cover">
+            <div class="cover-text">
+                <h2>¡Welcome!</h2>
+                <p>
+                    Una página donde podrás encontrar información sobre mis habilidades, mis mejores proyectos y mi enfoque creativo.
+                </p>
+
+                <div class="cover-actions">
+                    <a href="#about" class="cover-btn primary">About Me</a>
+                    <a href="#portfolio" class="cover-btn secondary">Proyectos</a>
+                </div>
+            </div>
+
+            <!-- Imagen centrada dentro de los aros decorativos -->
+            <div class="cover-visual">
+                <img src="cover.png" alt="Melanie Portfolio" decoding="async">
+            </div>
+        </div>
+
+        <div class="statusbar">
+            <span>Ready</span>
+            <span></span>
+        </div>
+
+    </section>
+
+    <section class="window" id="about">
+
+        <div class="titlebar">
+            <span>about_me.com</span>
+            <div class="window-controls">
+                <span class="control">-</span>
+                <span class="control">□</span>
+                <span class="control">x</span>
+            </div>
+        </div>
+
+        <div class="window-content">
+            <h2 class="section-title">About Me</h2>
+
+            <div class="about-grid">
+
+                <div class="profile-image">
+                    <img src="profile.png" alt="Atmósfera creativa" loading="lazy" decoding="async">
+                </div>
+
+                <div class="about-info">
+                    <h3>Perfil</h3>
+
+                    <p>
+                        ¡Bienvenido! Soy un Software trainee y me interesa mucho el desarrollo de páginas web y aplicaciones, así como entender a fondo lo que hay detrás del código y el diseño visual para implementarlo en mis proyectos personales y profesionales.
+                    </p>
+
+                    <p>
+                        <strong>Intereses:</strong> Diseño web, arte digital/tradicional, desarrollo de software y programación.
+                    </p>
+
+                    <h3>Herramientas que manejo</h3>
+
+                    <div class="skills-list">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Canva</span>
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Capcut</span>
+                        <span class="skill-tag">Wordpress</span>
+                        <span class="skill-tag">Elementor (WP)</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="statusbar">
+            <span>Profile loaded</span>
+            <span></span>
+        </div>
+
+    </section>
+
+    <section class="window" id="portfolio">
+
+        <div class="titlebar">
+            <span>portfolio.com</span>
+            <div class="window-controls">
+                <span class="control">-</span>
+                <span class="control">□</span>
+                <span class="control">x</span>
+            </div>
+        </div>
+
+        <div class="window-content">
+            <h2 class="section-title">Portfolio</h2>
+
+            <p class="portfolio-intro">
+                Diseños y proyectos creados por mí misma para demostrar algunas de mis habilidades en las herramientas que utilizo.
+            </p>
+
+            <div class="project-grid">
+
+                <article class="project wide">
+
+                    <div class="titlebar">
+                        <span>sentimentalcircus.com</span>
+                    </div>
+
+
+                    <div class="project-info">
+                        <h3>Proyecto Sentimental Circus</h3>
+
+                        <p class="project-context">
+                            <strong>Contexto:</strong> Un proyecto de visual de diseño web enfocado en una temática de circo para venta tickets de shows. Tomando como base con tonos cálidos y texturas vintage. Incluyendo portada, cartelera de shows, venta de boletos, contacto y mockups de mercancía."
+                        </p>
+
+                        <p class="project-tools">
+                        </p>
+                    </div>
+
+                </article>
+
+
+
+
+
+                <article class="project">
+
+                    <div class="titlebar">
+                        <span>moodboard_archive.com</span>
+                        <span class="project-badge">Diseño</span>
+                    </div>
+
+                    <div class="project-image">
+                        <img src="sentimentalcircus.png" alt="Moodboard Sentimental Circus" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Moodboard </h3>
+
+                        <p class="project-context">
+                            <strong>Contexto:</strong> Collage conceptual donde reuní imágenes, paleta de colores y texturas para definir una identidad visual única inspirada en una temática circense vintage con tonos cálidos.
+                        </p>
+
+                        <p class="project-tools">
+                            <strong>Tools:</strong> Canva
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="project">
+
+                    <div class="titlebar">
+                        <span>homecircus_archive.com</span>
+                        <span class="project-badge">UI / UX</span>
+                    </div>
+
+                    <div class="project-image">
+                        <img src="homecircus.png" alt="Wireframe Home Sentimental Circus" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Home</h3>
+
+                        <p class="project-context">
+                            <strong>Contexto:</strong> Portada del sitio web en estilo circense, estructurada con una sección destacada, presentación de actos y secciones principales.
+                        </p>
+
+                        <p class="project-tools">
+                            <strong>Tools:</strong> Figma
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="project">
+
+                    <div class="titlebar">
+                        <span>shows_archive.com</span>
+                        <span class="project-badge">UI / UX</span>
+                    </div>
+
+                    <div class="project-image">
+                        <img src="blogcircus.png" alt="Wireframe - Shows" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Shows</h3>
+
+                        <p class="project-context">
+                            <strong>Contexto:</strong> Diseño de sección de funciones disponibles, barra de búsqueda y filtros para tipo de espectáculo.
+                        </p>
+
+                        <p class="project-tools">
+                            <strong>Tools:</strong> Figma
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="project">
+
+                    <div class="titlebar">
+                        <span>tickets&merch_archive.com</span>
+                        <span class="project-badge">UI / UX</span>
+                    </div>
+
+                    <div class="project-image">
+                        <img src="ticketscircus.png" alt="Wireframe Tickets y Reservaciones" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Tickets & Merch</h3>
+
+                        <p class="project-context">
+                            <strong>Contexto:</strong> Diseño con flujos de compra, reservación de boletos con niveles de acceso y tienda de mercancía.
+                        </p>
+
+                        <p class="project-tools">
+                            <strong>Tools:</strong> Figma
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="project">
+
+                    <div class="titlebar">
+                        <span>contact_archive.com</span>
+                        <span class="project-badge">UI / UX</span>
+                    </div>
+
+                    <div class="project-image">
+                        <img src="contactcircus.png" alt="Wireframe Contacto Sentimental Circus" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Contact</h3>
+
+                        <p class="project-context">
+                            <strong>Contexto:</strong> Diseño de comunicación y atención al visitante en formulario de mensaje directos al correo.
+                        </p>
+
+                        <p class="project-tools">
+                            <strong>Tools:</strong> Figma
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="project">
+
+                    <div class="titlebar">
+                        <span>mockup_archive.com</span>
+                        <span class="project-badge">Mockup</span>
+                    </div>
+
+                    <div class="project-image">
+                        <img src="mockupcircus.png" alt="Mockup de productos Sentimental Circus" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Mockup</h3>
+
+                        <p class="project-context">
+                            <strong>Contexto:</strong> Aplicación visual del logotipo de la marca sobre distintos productos promocionales: camiseta, sudadera, taza de cerámica, bolsa tote y gorra.
+                        </p>
+
+                        <p class="project-tools">
+                            <strong>Tools:</strong> Figma
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="project wide">
+
+                    <div class="titlebar">
+                        <span>moveb.com</span>
+                    </div>
+
+
+                    <div class="project-info">
+                        <h3>Proyecto Moveb</h3>
+
+                        <p class="project-context">
+                            <strong>Contexto:</strong> Realicé un proyecto de diseño web enfocado en simular una plataforma de películas y series, con una portada para explorar estrenos y una página de membresías para elegir entre planes.
+                        </p>
+
+                        <p class="project-tools">
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="project wide">
+
+                    <div class="titlebar">
+                        <span>homemoveb.com</span>
+                        <span class="project-badge">Web Design</span>
+                    </div>
+
+                    <div class="project-image">
+                        <img src="homemoveb.png" alt="Home" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Moveb - Home </h3>
+
+                        <p class="project-context">
+                            <strong>Contexto:</strong> Sitio que muestra una película destacada y más al deslizar junto a un menú.
+                        </p>
+
+                        <p class="project-tools">
+                            <strong>Tools:</strong> WordPress, Elementor
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="project wide">
+
+                    <div class="titlebar">
+                        <span>plansmoveb.com</span>
+                        <span class="project-badge">Web Design</span>
+                    </div>
+
+                    <div class="project-image">
+                        <img src="suscriptionmoveb.png" alt="Suscription" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Moveb - Planes </h3>
+
+                        <p class="project-context">
+                            <strong>Contexto:</strong> Diseño de sitio simulado a una pagina de suscripciones para películas y series dependiendo del plan que se quiera.
+                        </p>
+
+                        <p class="project-tools">
+                            <strong>Tools:</strong> WordPress, Elementor
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+        </div>
+
+        <div class="statusbar">
+            <span>Projects loaded</span>
+            <span></span>
+        </div>
+
+    </section>
+
+
+    <section class="window" id="contact">
+
+        <div class="titlebar">
+            <span>contact.com</span>
+            <div class="window-controls">
+                <span class="control">-</span>
+                <span class="control">□</span>
+                <span class="control">x</span>
+            </div>
+        </div>
+
+        <div class="window-content">
+            <h2 class="section-title">Contacto</h2>
+
+            <div class="closing-note">
+                <h3>Thanks for viewing! Let's work together.</h3>
+                <p>
+                    ¡Contáctame por cualquiera de estos medios!
+                </p>
+            </div>
+
+            <div class="contact-grid">
+
+                <div class="contact-card">
+                    <div>
+                        <h3>Email</h3>
+                        <p>
+                            Si deseas contactarme para saber sobre mis proyectos o más, escríbeme directamente a mi email personal.
+                        </p>
+                    </div>
+
+                    <a href="mailto:chaveziturbide579@gmail.com" class="contact-button">
+                        My Email
+                    </a>
+                </div>
+
+                <div class="contact-card">
+                    <div>
+                        <h3>GitHub</h3>
+                        <p>
+                            Explora mis repositorios, prácticas y más.
+                        </p>
+                    </div>
+
+                    <a href="https://github.com/chavez-cyber/My-Portfolio-2026" target="_blank" rel="noopener" class="contact-button">
+                        My GitHub profile
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="statusbar">
+            <span>Available for work</span>
+            <span></span>
+        </div>
+
+    </section>
+
+</div>
+
+		<a href="#cover" aria-label="Volver arriba" title="Volver arriba" style="position:fixed; right:26px; bottom:26px; z-index:90; display:inline-flex; align-items:center; gap:6px; padding:13px 19px; background:linear-gradient(180deg, #fff4d8, #eee9fa); color:#343866; border:1px solid #ffffff; border-radius:11px; box-shadow:0 4px 0 #a99bcf, 0 10px 22px rgba(37,41,79,.32); font-family:'Courier New', monospace; font-size:13px; font-weight:bold; text-decoration:none;">
+    			<span style="font-size:30px; line-height:1;">↑</span>
+		</a>
+
+</body>
+</html>
+
+</body>
+</html>
